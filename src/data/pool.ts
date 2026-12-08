@@ -10,7 +10,9 @@ export const pool = {
   poolPhone: '(757) 249-9000',
   facebook: 'https://www.facebook.com/wendwood.pool/',
   swimTeam: 'https://www.wendwoodwahoos.com/',
-  membershipSignup: 'https://applications.accessgrantedsystems.com/patron?group=wendwood_association',
+  // The member site: sign in to renew; /join makes a new household account.
+  membersSignIn: 'https://members.wendwoodpool.com/',
+  membersJoin: 'https://members.wendwoodpool.com/join',
   calendarEmbed: 'https://calendar.google.com/calendar/embed?src=wwoodpool%40gmail.com&ctz=America%2FNew_York',
 
   // Site-wide notice shown under the header. Set to '' to hide it.
@@ -61,4 +63,5 @@ export const nav = [
   { href: '/parties/', label: 'Parties' },
   { href: '/calendar/', label: 'Calendar' },
   { href: '/contact/', label: 'Contact' },
+  { href: pool.membersSignIn, label: 'Member sign in' },
 ];

@@ -32,7 +32,8 @@ const square = { widths: [400, 700], sizes: '(max-width: 640px) 100vw, 524px' };
       </ul>
       <p><a class="button pink" href="/pool-rules/">{pool.season} Pool Rules</a></p>
       <p class="callout">New to the neighborhood since April 1, {pool.season - 1}??? Get ${p.newNeighborDiscount} off your membership fee!</p>
-      <a class="button pink" href={pool.membershipSignup}>Sign up today</a>
+      <a class="button pink" href={pool.membersSignIn}>Renew</a>
+      <a class="button pink" href={pool.membersJoin}>Join as a new household</a>
     </section>
   </div>
 
@@ -41,7 +42,7 @@ const square = { widths: [400, 700], sizes: '(max-width: 640px) 100vw, 524px' };
       <h3>I Support Wendwood Membership</h3>
       <p>Want to help keep Wendwood beautiful and participate in Association-sponsored events, but don’t need pool privileges? Support us for ${p.supportWendwood}.</p>
     </div>
-    <a class="button white" href={pool.membershipSignup}>Join us today</a>
+    <a class="button white" href={pool.membersSignIn}>Join us today</a>
   </section>
 
   <section class="strip magenta">
@@ -61,7 +62,8 @@ const square = { widths: [400, 700], sizes: '(max-width: 640px) 100vw, 524px' };
     <section class="blue-band">
       <div class="wrap">
         <p>Want to pay with cash or check? Fill out the online form and then select “Check” for the Payment Option.</p>
-        <a class="button white-blue" href={pool.membershipSignup}>Online form - preferred</a>
+        <a class="button white-blue" href={pool.membersSignIn}>Renew</a>
+        <a class="button white-blue" href={pool.membersJoin}>Join as a new household</a>
       </div>
     </section>
     <Gallery />
