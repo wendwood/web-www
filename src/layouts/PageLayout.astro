@@ -22,7 +22,6 @@ const { title, description, heading = title, lead, photo, photoAlt = '' } = Astr
       <div>
         <h1>{heading}</h1>
         {lead && <p class="lead">{lead}</p>}
-        <slot name="head" />
       </div>
       {photo && <Image src={photo} alt={photoAlt} widths={[400, 700, 1000]} sizes="(max-width: 760px) 100vw, 480px" loading="eager" />}
     </div>
