@@ -26,7 +26,6 @@ const { title, description, heading = title, lead, photo, photoAlt = '' } = Astr
       {photo && <Image src={photo} alt={photoAlt} widths={[400, 700, 1000]} sizes="(max-width: 760px) 100vw, 480px" loading="eager" />}
     </div>
   </header>
-  <div class="lane" aria-hidden="true"></div>
   <div class="wrap page-body">
     <slot />
   </div>

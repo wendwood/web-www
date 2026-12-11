@@ -42,7 +42,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .muted { color: var(--muted); }
 .lead { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; max-width: 38em; }
 
-/* The lane rope: the one decorative device, used between a header and its page. */
+/* The lane rope: the one decorative device, used under the site header and above the footer. */
 .lane { height: 18px; background: url('/lane.svg') repeat-x left center / auto 18px; }
 
 /* Buttons */
@@ -63,7 +63,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .notice a { color: var(--ink); }
 
 /* ---------- Header ---------- */
-.site-header { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 2px solid var(--ink); }
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--white); }
 .header-inner { display: flex; align-items: center; gap: 24px; min-height: 68px; }
 .brand { font-family: var(--display); font-size: 1.6rem; color: var(--purple); text-decoration: none; line-height: 1; }
 .brand:hover { color: var(--pool); }
@@ -84,7 +84,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 /* ---------- Home ---------- */
 .hero { background: var(--white); padding: 40px 0 48px; overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: center; }
-.hero h1 { color: var(--purple); font-size: clamp(3.2rem, 9vw, 6.5rem); line-height: .95; margin-bottom: .3em; }
+.hero h1 { color: var(--purple); font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1; margin-bottom: .3em; }
 .hero-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; border-radius: var(--r-photo); border: 2px solid var(--ink); box-shadow: 14px 14px 0 var(--pool-light); }
 
 .home-hours { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; margin: 56px 0; align-items: start; }
