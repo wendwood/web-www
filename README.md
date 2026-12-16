@@ -28,7 +28,7 @@ Use the second one to check redirects and security headers, which `npm run dev` 
 
 ## Editing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short: hours, prices and contacts live in `src/data/pool.ts`; each page is a file in `src/pages/`; rules, privacy and events are Markdown in `src/content/`.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, the pull request flow and where everything lives. In short: hours, prices and contacts live in `src/data/pool.ts`; each page is a file in `src/pages/`; privacy and events are Markdown in `src/content/`.
 
 ## Deploying
 
