@@ -10,7 +10,6 @@ export const pool = {
   poolPhone: '(757) 249-9000',
   facebook: 'https://www.facebook.com/wendwood.pool/',
   swimTeam: 'https://www.wendwoodwahoos.com/',
-  membershipSignup: 'https://applications.accessgrantedsystems.com/patron?group=wendwood_association',
   calendarEmbed: 'https://calendar.google.com/calendar/embed?src=wwoodpool%40gmail.com&ctz=America%2FNew_York',
 
   // Site-wide notice shown under the header. Set to '' to hide it.

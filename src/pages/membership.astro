@@ -45,11 +45,10 @@ const p = pool.prices;
       <li>Free Wi-Fi at the pool</li>
     </ul>
     <p class="callout">New to the neighborhood since April 1, {pool.season - 1}? Take ${p.newNeighborDiscount} off your membership.</p>
+    <p class="notice-box">Online membership sign-up is coming soon. It opens before the pool season starts.</p>
     <p class="actions">
-      <a class="button" href={pool.membershipSignup}>Sign up online</a>
       <a class="button alt" href="/pool-rules/">{pool.season} pool rules</a>
     </p>
-    <p class="small">Paying by cash or check? Fill out the online form and choose “Check” as the payment option.</p>
   </section>
 
   <section class="split support">
@@ -58,7 +57,7 @@ const p = pool.prices;
       <h2>I Support Wendwood</h2>
       <p class="price">${p.supportWendwood}</p>
       <p>Don't need the pool? Help keep Wendwood beautiful with neighborhood landscaping projects, and join any Association-sponsored activity outside the pool.</p>
-      <p><a class="button" href={pool.membershipSignup}>Join the Association</a></p>
+      <p class="notice-box">Sign-up is coming soon, along with pool memberships.</p>
     </div>
   </section>
 
