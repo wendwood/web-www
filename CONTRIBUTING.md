@@ -16,18 +16,38 @@ Nothing on a branch can affect the live site.
 
 **In the browser (no setup).** Good for text, hours, prices and events. Open the file on GitHub, click the pencil, make the change, then choose **Create a new branch and start a pull request**.
 
-**On your computer.** Better for design work and new pages.
+**On your computer.** Better for design work and new pages. You need Git and either Node.js 24 or later, or Docker.
 
 ```sh
 git clone git@github.com:wendwood/web-www.git
 cd web-www
-npm ci --ignore-scripts
-npm run dev                 # open http://localhost:4321
 git switch -c content/2027-prices
-# edit, save, the browser reloads
-git commit -am "Update 2027 prices"
-git push -u origin content/2027-prices   # then open the PR link GitHub prints
 ```
+
+Start the dev server, then open http://localhost:4321. The browser reloads each time you save.
+
+```sh
+npm ci --ignore-scripts && npm run dev   # with Node
+docker compose up                        # or with Docker; `docker compose down` to stop
+```
+
+Before you push, run the same checks the PR runs:
+
+```sh
+npm test && npm run check && npm run build
+docker compose run --rm dev sh -c "npm ci --ignore-scripts && npm test && npm run check && npm run build"
+```
+
+Then commit and push, and open the PR link GitHub prints:
+
+```sh
+git commit -am "Update 2027 prices"
+git push -u origin content/2027-prices
+```
+
+The dev server doesn't apply redirects or security headers. To check those, run `docker compose --profile pages up` and open http://localhost:8788.
+
+The bar at the bottom of the page in dev mode is Astro's dev toolbar. **Inspect** shows which component draws each part of the page, and **Audit** flags accessibility problems. It doesn't appear on the live site.
 
 VS Code with the official **Astro** extension highlights mistakes as you type.
 
@@ -36,7 +56,8 @@ VS Code with the official **Astro** extension highlights mistakes as you type.
 | I want to change… | Edit |
 |---|---|
 | Hours, prices, party times, contact email, the banner at the top | `src/data/pool.ts` |
-| Pool rules or privacy text | `src/content/pages/*.md` |
+| Pool rules | `src/pages/pool-rules.astro` (prices and hours in it come from `pool.ts`) |
+| Privacy text | `src/content/pages/privacy.md` |
 | Add an event or fundraiser | Copy a file in `src/content/events/`; it gets a page at `/events/<file-name>/` |
 | Page layout (home, membership, parties…) | `src/pages/*.astro` |
 | Menu, footer | `src/components/Nav.astro`, `Footer.astro` |
