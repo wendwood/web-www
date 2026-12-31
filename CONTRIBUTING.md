@@ -56,7 +56,7 @@ VS Code with the official **Astro** extension highlights mistakes as you type.
 | I want to change… | Edit |
 |---|---|
 | Hours, prices, party times, contact email, the banner at the top | `src/data/pool.ts` |
-| Pool rules | `src/pages/pool-rules.astro` (prices and hours in it come from `pool.ts`) |
+| Pool rules | `src/pages/pool-rules.astro` (rules only; prices and hours belong on the membership page) |
 | Privacy text | `src/content/pages/privacy.md` |
 | Add an event or fundraiser | Copy a file in `src/content/events/`; it gets a page at `/events/<file-name>/` |
 | Page layout (home, membership, parties…) | `src/pages/*.astro` |
