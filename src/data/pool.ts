@@ -33,12 +33,29 @@ export const pool = {
     single: 'Households of 1 person, or 2 if one is 60+ by June 30',
   },
 
+  // The badge on the hours sign: 'tentative' (yellow) or 'confirmed' (green).
+  hoursStatus: 'tentative',
+
   // From the membership page (edited most recently); the old rules page listed different hours.
   hours: [
-    { label: 'Weekends until June 6th', lines: ['Saturdays and Sundays – Noon – 6pm'] },
     {
-      label: 'Starting June 9th',
-      lines: ['Mondays: 11am – 4pm', 'Tuesdays – Fridays: 11am – 8pm', 'Saturdays: 12pm – 8pm', 'Sundays: 12pm – 6pm'],
+      label: 'Early season',
+      dates: 'May 29 – June 8',
+      times: [
+        { days: 'Sat & Sun', time: 'Noon – 6pm' },
+        { days: 'Memorial Day', time: 'Noon – 6pm' },
+        { days: 'Other weekdays', time: 'Closed' },
+      ],
+    },
+    {
+      label: 'Full season',
+      dates: 'Beginning June 9',
+      times: [
+        { days: 'Mon', time: '11am – 4pm' },
+        { days: 'Tue – Fri', time: '11am – 8pm' },
+        { days: 'Sat', time: 'Noon – 8pm' },
+        { days: 'Sun', time: 'Noon – 6pm' },
+      ],
     },
   ],
 

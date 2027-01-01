@@ -6,6 +6,7 @@
   --pool-light: #8fd8f2;
   --water: #eef8fc;      /* page background */
   --sun: #ffc83d;        /* buttons, highlights */
+  --green: #8fe3a5;      /* confirmed badge */
   --pink: #ff4d8d;       /* small accents only; too light for text */
   --purple: #6a2c9e;     /* Wendwood Association */
   --white: #fff;
@@ -87,10 +88,10 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .hero h1 { color: var(--purple); font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1; margin-bottom: .3em; }
 .hero-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; border-radius: var(--r-photo); border: 2px solid var(--ink); box-shadow: 14px 14px 0 var(--pool-light); }
 
-.home-hours { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; margin: 56px 0; align-items: start; }
-.visit-note { background: var(--white); border: 2px solid var(--ink); border-radius: var(--r-box); padding: 28px; }
-.visit-note h2 { font-size: 1.5rem; }
-.visit-note p:last-child { margin: 0; }
+.home-hours { margin: 56px 0; }
+.visit-note { display: grid; grid-template-columns: auto 1fr auto; gap: 12px 32px; align-items: center; background: var(--white); border-radius: var(--r-box); padding: 24px 32px; margin-top: 16px; }
+.visit-note h2 { font-size: 1.5rem; margin: 0; }
+.visit-note p { margin: 0; }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin: 64px 0; }
 .split > img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-photo); }
@@ -107,13 +108,21 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 
 /* ---------- Hours sign ---------- */
 .hours-sign { background: var(--pool); color: var(--white); border-radius: var(--r-box); padding: 28px 32px; border: 2px solid var(--ink); }
-.hours-sign h2 { color: var(--white); margin-bottom: 0;}
-.hours-cols { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; }
-.hours-cols h3 { color: var(--sun); font-size: 1.2rem; margin-bottom: .4em; }
-.hours-cols ul { list-style: none; padding: 0; margin: 0; font-weight: 600; font-size: 1.1rem; }
-.hours-cols li + li { margin-top: 4px; }
-.hours-note { font-size: .9375rem; margin: 20px 0 0; opacity: .92; }
-.hours-status { margin: 0.5rem 0 1.5rem; font-family: inherit; font-size: 1rem; font-style: normal; font-weight: 500; line-height: 1.5;}
+.hours-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 20px; }
+.hours-head h2 { color: var(--white); margin: 0; }
+.hours-status { background: var(--sun); color: var(--ink); font-size: .9375rem; font-weight: 800; line-height: 1.2; padding: 6px 14px; border-radius: 999px; margin: 0; }
+.hours-status.confirmed { background: var(--green); }
+.hours-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.hours-part { background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--r-small); padding: 18px 20px 10px; }
+.hours-part h3 { font-size: 1.2rem; margin: 0 0 10px; }
+.hours-part h3 span { display: block; font-size: 1rem; font-weight: 600; color: var(--muted); margin-top: 4px; }
+.hours-part dl { margin: 0; }
+.hours-part dl > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; }
+.hours-part dl > div + div { border-top: 2px dotted var(--pool-light); }
+.hours-part dt { font-weight: 700; line-height: 1.3; }
+.hours-part dd { margin: 0; font-family: var(--display); font-size: 1.3rem; line-height: 1.2; color: var(--pool); white-space: nowrap; }
+.hours-part .closed dd { color: var(--muted); font-family: var(--body); font-size: 1rem; font-weight: 600; }
+.hours-note { font-size: .9375rem; margin: 18px 0 0; }
 
 /* ---------- Inner pages ---------- */
 .page-head { background: var(--white); padding: 48px 0; }
@@ -196,6 +205,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 960px) {
+  .visit-note { grid-template-columns: 1fr; justify-items: start; }
   .nav, .header-join { display: none; }
   .menu { display: block; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
@@ -204,13 +214,12 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 }
 @media (max-width: 760px) {
   .hero { padding-top: 24px; }
-  .hero-grid, .home-hours, .split, .page-head.has-photo .page-head-inner { grid-template-columns: 1fr; gap: 28px; }
+  .hero-grid, .split, .page-head.has-photo .page-head-inner { grid-template-columns: 1fr; gap: 28px; }
   .hero-photo { order: -1; box-shadow: 8px 8px 0 var(--pool-light); }
   .page-head { padding: 32px 0; }
   .page-head img { order: -1; box-shadow: 8px 8px 0 var(--pool-light); }
   .split { margin: 48px 0; }
   .trio { grid-template-columns: 1fr; }
-  .hours-cols { grid-template-columns: 1fr; }
   .hours-sign, .prices, .support-box, .visit-note { padding: 24px 20px; }
   .association { padding: 160px 0 24px; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
