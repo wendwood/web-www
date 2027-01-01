@@ -10,6 +10,8 @@ export const pool = {
   poolPhone: '(757) 249-9000',
   facebook: 'https://www.facebook.com/wendwood.pool/',
   swimTeam: 'https://www.wendwoodwahoos.com/',
+  // The pool's own calendar, served by the member platform; the only page of it that may be framed.
+  calendarEmbed: 'https://members.wendwoodpool.com/calendar',
 
   // Site-wide notice shown under the header. Set to '' to hide it.
   notice: 'Our new website is under construction. Some features are not available yet.',

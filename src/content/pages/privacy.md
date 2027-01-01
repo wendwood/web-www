@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: What the Wendwood Pool website, member site, and newsletter collect, why, and who sees it.
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 This policy covers three sites run by the Wendwood Association:
@@ -17,6 +17,7 @@ You can use this website without an account and without giving us any personal i
 - **Umami** counts page visits. It's a privacy-friendly analytics tool that doesn't track you across sites.
 - **Google Fonts** provides the fonts.
 - **Cloudflare** hosts the site and processes requests to deliver pages.
+- **The calendar** on the Calendar page is loaded from the member site. It needs no account and sets no cookie.
 
 Like any service your browser connects to, these receive your IP address.
 
