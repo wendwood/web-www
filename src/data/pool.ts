@@ -33,6 +33,9 @@ export const pool = {
     single: 'Households of 1 person, or 2 if one is 60+ by June 30',
   },
 
+  // The badge on the hours sign: 'tentative' (yellow) or 'confirmed' (green).
+  hoursStatus: 'tentative',
+
   // From the membership page (edited most recently); the old rules page listed different hours.
   hours: [
     {

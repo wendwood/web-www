@@ -1,11 +1,13 @@
 ---
 // The season's hours as a poolside sign. Used on the home and membership pages.
 import { pool } from '../data/pool';
+
+const statusText = { tentative: 'Tentative', confirmed: 'Confirmed' };
 ---
 <section class="hours-sign" aria-labelledby="hours-title">
   <div class="hours-head">
     <h2 id="hours-title">Pool hours, summer {pool.season}</h2>
-    <p class="hours-status">Tentative</p>
+    <p class:list={['hours-status', pool.hoursStatus]}>{statusText[pool.hoursStatus]}</p>
   </div>
   <div class="hours-cols">
     {pool.hours.map((part) => (
