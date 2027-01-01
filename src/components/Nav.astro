@@ -6,21 +6,44 @@ const links = nav.filter((item) => item.href !== '/');
 ---
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-current={current === '/' ? 'page' : undefined}>{pool.name}</a>
+    <a class="brand" href="/" aria-current={current === '/' ? 'page' : undefined}>
+      {pool.name}
+    </a>
+
     <nav class="nav" aria-label="Main">
       <ul>
         {links.map((item) => (
-          <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>
+          <li>
+            <a
+              href={item.href}
+              target={item.href.startsWith('/') ? undefined : '_blank'}
+              rel={item.href.startsWith('/') ? undefined : 'noopener noreferrer'}
+              aria-current={item.href === current ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
         ))}
       </ul>
     </nav>
+
     <a class="button small header-join" href="/membership/">Join</a>
+
     {/* Phones get a disclosure menu, so the page needs no JavaScript. */}
     <details class="menu">
       <summary>Menu</summary>
       <ul>
         {nav.map((item) => (
-          <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>
+          <li>
+            <a
+              href={item.href}
+              target={item.href.startsWith('/') ? undefined : '_blank'}
+              rel={item.href.startsWith('/') ? undefined : 'noopener noreferrer'}
+              aria-current={item.href === current ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
         ))}
       </ul>
     </details>
