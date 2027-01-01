@@ -47,7 +47,7 @@ These companies handle some of it for us:
 
 We email you about your account, registration, and signatures. These emails are part of your membership.
 
-We also add the adults in your household to the Wendwood Community newsletter, which covers pool announcements, neighborhood news, and community events. You can unsubscribe at any time, and it doesn't affect your membership. The newsletter list holds names and email addresses, and we keep it in a separate system that we run ourselves.
+We also add each adult who has a sign-in to the Wendwood Community newsletter, which covers pool announcements, neighborhood news, and community events. You can unsubscribe at any time, and it doesn't affect your membership. The newsletter list holds names and email addresses, and we keep it in a separate system that we run ourselves.
 
 ### Cookies
 
