@@ -44,7 +44,7 @@ export const pool = {
   ],
 
   parties: {
-    pricePerHour: 75,
+    pricePerHour: 100,
     deposit: 25,
     maxGuests: 50,
     lifeguards: 2,
