@@ -18,6 +18,12 @@ const p = pool.prices;
 >
   <section class="prices" aria-labelledby="prices-title">
     <h2 id="prices-title">{pool.season} memberships</h2>
+    <h3 id="included">Every membership includes</h3>
+    <ul class="checks" aria-labelledby="included">
+      <li>Use of the pool all season</li>
+      <li>All Association-sponsored activities</li>
+      <li>Free Wi-Fi at the pool</li>
+    </ul>
     <p>Volunteer {pool.volunteerHours} hours during the season and your membership costs less.</p>
     <div class="table-scroll">
       <table class="price-table">
@@ -38,16 +44,11 @@ const p = pool.prices;
         </tbody>
       </table>
     </div>
-    <ul class="checks">
-      <li>Use of the pool all season</li>
-      <li>All Association-sponsored activities</li>
-      <li>Free Wi-Fi at the pool</li>
-    </ul>
-    <p class="callout">New to the neighborhood since April 1, {pool.season - 1}? Take ${p.newNeighborDiscount} off your membership.</p>
-    <p class="notice-box">Online membership sign-up is coming soon. It opens before the pool season starts.</p>
-    <p class="actions">
-      <a class="button alt" href="/pool-rules/">{pool.season} pool rules</a>
-    </p>
+    <p class="new-neighbor">New to the neighborhood since April 1, {pool.season - 1}? Take <strong>${p.newNeighborDiscount} off</strong></p>
+    <div class="signup-strip">
+      <p>Online sign-up is coming soon. It opens before the pool season starts.</p>
+      <a href="/pool-rules/">{pool.season} pool rules</a>
+    </div>
   </section>
 
   <section class="split support">
@@ -56,7 +57,7 @@ const p = pool.prices;
       <h2>I Support Wendwood</h2>
       <p class="price">${p.supportWendwood}</p>
       <p>Don't need the pool? Help keep Wendwood beautiful with neighborhood landscaping projects, and join any Association-sponsored activity outside the pool.</p>
-      <p><a class="button" href="/membership/">Support Wendwood</a></p>
+      <p class="notice-box">Sign-up is coming soon, along with pool memberships.</p>
     </div>
   </section>
 
