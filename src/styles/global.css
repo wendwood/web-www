@@ -87,10 +87,10 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .hero h1 { color: var(--purple); font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1; margin-bottom: .3em; }
 .hero-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; border-radius: var(--r-photo); border: 2px solid var(--ink); box-shadow: 14px 14px 0 var(--pool-light); }
 
-.home-hours { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; margin: 56px 0; align-items: start; }
-.visit-note { background: var(--white); border: 2px solid var(--ink); border-radius: var(--r-box); padding: 28px; }
-.visit-note h2 { font-size: 1.5rem; }
-.visit-note p:last-child { margin: 0; }
+.home-hours { margin: 56px 0; }
+.visit-note { display: grid; grid-template-columns: auto 1fr auto; gap: 12px 32px; align-items: center; background: var(--white); border-radius: var(--r-box); padding: 24px 32px; margin-top: 16px; }
+.visit-note h2 { font-size: 1.5rem; margin: 0; }
+.visit-note p { margin: 0; }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin: 64px 0; }
 .split > img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-photo); }
@@ -203,6 +203,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 960px) {
+  .visit-note { grid-template-columns: 1fr; justify-items: start; }
   .nav, .header-join { display: none; }
   .menu { display: block; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
@@ -211,7 +212,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 }
 @media (max-width: 760px) {
   .hero { padding-top: 24px; }
-  .hero-grid, .home-hours, .split, .page-head.has-photo .page-head-inner { grid-template-columns: 1fr; gap: 28px; }
+  .hero-grid, .split, .page-head.has-photo .page-head-inner { grid-template-columns: 1fr; gap: 28px; }
   .hero-photo { order: -1; box-shadow: 8px 8px 0 var(--pool-light); }
   .page-head { padding: 32px 0; }
   .page-head img { order: -1; box-shadow: 8px 8px 0 var(--pool-light); }
