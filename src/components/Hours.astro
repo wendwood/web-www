@@ -1,6 +1,7 @@
 ---
 // The season's hours as a poolside sign. Used on the home and membership pages.
 import { pool } from '../data/pool';
+import { dateRange, signRows } from '../lib/hours';
 
 const statusText = { tentative: 'Tentative', confirmed: 'Confirmed' };
 ---
@@ -10,12 +11,12 @@ const statusText = { tentative: 'Tentative', confirmed: 'Confirmed' };
     <p class:list={['hours-status', pool.hoursStatus]}>{statusText[pool.hoursStatus]}</p>
   </div>
   <div class="hours-cols">
-    {pool.hours.map((part) => (
+    {pool.periods.map((period) => (
       <div class="hours-part">
-        <h3>{part.label} <span>{part.dates}</span></h3>
+        <h3>{period.label} <span>{dateRange(period.first, period.last)}</span></h3>
         <dl>
-          {part.times.map((t) => (
-            <div class:list={{ closed: t.time === 'Closed' }}><dt>{t.days}</dt><dd>{t.time}</dd></div>
+          {signRows(period, pool.exceptions).map((row) => (
+            <div class:list={{ closed: row.closed }}><dt>{row.days}</dt><dd>{row.time}</dd></div>
           ))}
         </dl>
       </div>
