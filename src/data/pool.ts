@@ -46,7 +46,7 @@ export const pool = {
     },
     {
       label: 'Full season',
-      dates: 'June 9 – June 25',
+      dates: 'Beginning June 9',
       times: [
         { days: 'Mon', time: '11am – 4pm' },
         { days: 'Tue – Fri', time: '11am – 8pm' },
