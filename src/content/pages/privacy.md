@@ -13,7 +13,7 @@ This policy covers two sites run by the Wendwood Association:
 
 This website doesn't have accounts or forms, and it doesn't set cookies.
 
-We count page visits with Umami, a privacy-friendly analytics tool that doesn't use cookies or track you across sites. The calendar is embedded from Google Calendar, and fonts are loaded from Google Fonts.
+We count page visits with Umami, a privacy-friendly analytics tool that doesn't use cookies or track you across sites. The calendar is embedded from Google Calendar, and fonts are loaded from Google Fonts. The site is hosted on Cloudflare, which processes requests to deliver pages.
 
 ## The member site
 
