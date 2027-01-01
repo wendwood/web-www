@@ -40,7 +40,7 @@ export const pool = {
   hours: [
     {
       label: 'Early season',
-      dates: 'May 29 – June 6',
+      dates: 'May 29 – June 8',
       times: [
         { days: 'Sat & Sun', time: 'Noon – 6pm' },
         { days: 'Memorial Day', time: 'Noon – 6pm' },
