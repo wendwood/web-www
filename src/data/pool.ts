@@ -34,16 +34,27 @@ export const pool = {
   },
 
   // From the membership page (edited most recently); the old rules page listed different hours.
-hours: [
-  {
-    label: 'Early season: May 29 – June 6',
-    lines: ['Sat & Sun: Noon – 6pm','Memorial Day (May 31): Noon - 6pm', 'Other weekdays: Closed'],
-  },
-  {
-    label: 'Full season: June 9 – June 25',
-    lines: ['Mon: 11am – 4pm','Tue – Fri: 11am – 8pm','Sat: Noon – 8pm','Sun: Noon – 6pm'],
-  },
-],
+  hours: [
+    {
+      label: 'Early season',
+      dates: 'May 29 – June 6',
+      times: [
+        { days: 'Sat & Sun', time: 'Noon – 6pm' },
+        { days: 'Memorial Day', time: 'Noon – 6pm' },
+        { days: 'Other weekdays', time: 'Closed' },
+      ],
+    },
+    {
+      label: 'Full season',
+      dates: 'June 9 – June 25',
+      times: [
+        { days: 'Mon', time: '11am – 4pm' },
+        { days: 'Tue – Fri', time: '11am – 8pm' },
+        { days: 'Sat', time: 'Noon – 8pm' },
+        { days: 'Sun', time: 'Noon – 6pm' },
+      ],
+    },
+  ],
 
   parties: {
     pricePerHour: 100,
