@@ -15,12 +15,12 @@ export const pool = {
   // Site-wide notice shown under the header. Set to '' to hide it.
   notice: 'Our new website is under construction. Some features are not available yet.',
 
-  season: 2026,
+  season: 2027,
   prices: {
-    household: { volunteer: 375, noVolunteer: 475 },
-    single: { volunteer: 190, noVolunteer: 240 },
+    household: { volunteer: 390, noVolunteer: 490 },
+    single: { volunteer: 195, noVolunteer: 245 },
     supportWendwood: 100,
-    guestAddOn: 50,
+    guestAddOn: 60,
     localGuestDay: 5,
     guestPass: 5,
     guestPass12: 50,
@@ -36,9 +36,9 @@ export const pool = {
 
   // From the membership page (edited most recently); the old rules page listed different hours.
   hours: [
-    { label: 'Weekends until June 7th', lines: ['Saturdays and Sundays – Noon – 6pm'] },
+    { label: 'Weekends until June 6th', lines: ['Saturdays and Sundays – Noon – 6pm'] },
     {
-      label: 'Starting June 15th',
+      label: 'Starting June 9th',
       lines: ['Mondays: 11am – 4pm', 'Tuesdays – Fridays: 11am – 8pm', 'Saturdays: 12pm – 8pm', 'Sundays: 12pm – 6pm'],
     },
   ],
