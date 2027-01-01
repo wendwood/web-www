@@ -1,24 +1,27 @@
 ---
 title: Privacy Policy
-description: What the Wendwood Pool website and member site collect, why, and who sees it.
+description: What the Wendwood Pool website, member site, and newsletter collect, why, and who sees it.
 updated: 2026-12-31
 ---
 
-This policy covers two sites run by the Wendwood Association:
+This policy covers three sites run by the Wendwood Association:
 
 - **wendwoodpool.com**, the public website you are reading now.
 - **members.wendwoodpool.com**, the member site, where households register, pay, and manage their membership.
+- **updates.wendwoodpool.com**, which sends the Wendwood Community newsletter and is where you can unsubscribe.
 
 ## The public website
 
-This website doesn't have accounts or forms, and it doesn't set cookies.
+This website doesn't have accounts or forms, and our own pages don't set cookies.
 
 It uses these services:
 
 - **Umami** counts page visits. It's a privacy-friendly analytics tool that doesn't use cookies or track you across sites.
-- **Google Calendar** provides the embedded calendar.
+- **Google Calendar** provides the calendar on our calendar page, and can set its own cookies there.
 - **Google Fonts** provides the fonts.
 - **Cloudflare** hosts the site and processes requests to deliver pages.
+
+Like any service your browser connects to, these receive your IP address.
 
 ## The member site
 
@@ -48,11 +51,11 @@ These companies handle some of it for us:
 - **Cloudflare** protects the site and checks that sign-ins come from people, not bots.
 - **Hostinger** hosts the server that stores the information.
 
+We may also share information when the law requires it, such as to answer a subpoena.
+
 ### Email
 
 We email you about your account, registration, and signatures. These emails are part of your membership.
-
-We also add each adult who has a sign-in to the Wendwood Community newsletter, which covers pool announcements, neighborhood news, and community events. You can unsubscribe at any time, and it doesn't affect your membership. The newsletter list holds names and email addresses, and we keep it in a separate system that we run ourselves.
 
 ### Cookies
 
@@ -73,6 +76,12 @@ Parents and guardians give us their children's information. Children don't have 
 ### See, correct, or remove your information
 
 Sign in to see or change your household's details. To get a copy of your information, correct something you can't change yourself, or ask us to remove it, email us. You don't need an account to ask. We may check that the request is really from you, and we will tell you if we can't do what you asked and why. We may need to keep some records, such as payments and signed acknowledgments.
+
+## The newsletter
+
+We add each adult who has a sign-in on the member site to the Wendwood Community newsletter, which covers pool announcements, neighborhood news, and community events. You can unsubscribe at any time, and it doesn't affect your membership.
+
+We keep names and email addresses for the newsletter in Listmonk, mailing list software we run ourselves. Amazon Web Services delivers the emails. We track when newsletters are opened and which links are clicked, to learn what people find useful.
 
 ## Changes to this policy
 
