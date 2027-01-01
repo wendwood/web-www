@@ -38,10 +38,10 @@ export const pool = {
 hours: [
   {
     label: 'Early season: May 29 – June 6',
-    lines: ['Sat & Sun: Noon – 6pm','Memorial Day (May 31): [hours]', 'Other weekdays: Closed'],
+    lines: ['Sat & Sun: Noon – 6pm','Memorial Day (May 31): Noon - 6pm', 'Other weekdays: Closed'],
   },
   {
-    label: 'Full season: June 9 – [closing day]',
+    label: 'Full season: June 9 – June 25',
     lines: ['Mon: 11am – 4pm','Tue – Fri: 11am – 8pm','Sat: Noon – 8pm','Sun: Noon – 6pm'],
   },
 ],
