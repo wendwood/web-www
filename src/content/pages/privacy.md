@@ -12,11 +12,9 @@ This policy covers three sites run by the Wendwood Association:
 
 ## The public website
 
-This website doesn't have accounts or forms, and it doesn't set cookies.
+You can use this website without an account and without giving us any personal information. It relies on these services:
 
-It uses these services:
-
-- **Umami** counts page visits. It's a privacy-friendly analytics tool that doesn't use cookies or track you across sites.
+- **Umami** counts page visits. It's a privacy-friendly analytics tool that doesn't track you across sites.
 - **Google Fonts** provides the fonts.
 - **Cloudflare** hosts the site and processes requests to deliver pages.
 
@@ -56,10 +54,6 @@ We may also share information when the law requires it, such as to answer a subp
 
 We email you about your account, registration, and signatures. These emails are part of your membership.
 
-### Cookies
-
-The member site uses cookies only to sign you in and keep you signed in, for up to 14 days. It has no analytics or advertising.
-
 ### How we protect it
 
 Connections to the site are encrypted, and volunteers sign in with their own accounts. No system is perfectly secure. If a breach affects your personal information, we will notify you as Virginia law requires.
@@ -81,6 +75,10 @@ Sign in to see or change your household's details. To get a copy of your informa
 We add each adult who has a sign-in on the member site to the Wendwood Community newsletter, which covers pool announcements, neighborhood news, and community events. You can unsubscribe at any time, and it doesn't affect your membership.
 
 We keep names and email addresses for the newsletter in Listmonk, mailing list software we run ourselves. Amazon Web Services delivers the emails. We track when newsletters are opened and which links are clicked, to learn what people find useful.
+
+## Cookies
+
+The member site uses cookies to sign you in and keep you signed in for up to 14 days. We don't use cookies for advertising or to follow you across other websites.
 
 ## Changes to this policy
 
