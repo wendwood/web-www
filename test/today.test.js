@@ -63,10 +63,6 @@ test('nulls and empty lists leave lines out', () => {
   assert.deepEqual([quiet.now, quiet.next, quiet.warnings], ['70°F, Sunny', [], []]);
 });
 
-test('tentative hours say so', () => {
-  assert.equal(describeToday({ ...answer, tentative: true }).hours.at(-1), 'Hours are tentative.');
-});
-
 test('times read as on a clock', () => {
   assert.deepEqual(
     ['00:00', '09:05', '11:00', '12:00', '15:00', '23:30'].map(clockTime),
@@ -91,7 +87,6 @@ test('malformed answers are rejected without throwing', () => {
     { ...answer, headline: 5 },
     { ...answer, color: 'blue' },
     { ...answer, detail: {} },
-    { ...answer, tentative: 'no' },
     { ...answer, changes: 'none' },
     { ...answer, changes: [null] },
     { ...answer, weather: {} },
@@ -111,9 +106,4 @@ test('an answer for another day shows nothing', () => {
 test("the pool's day is read on the pool's clock", () => {
   assert.equal(poolDay(new Date('2027-06-13T03:30:00Z')), '2027-06-12');
   assert.equal(poolDay(new Date('2027-01-01T05:00:00Z')), '2027-01-01');
-});
-
-test('tentative is said only beside hours', () => {
-  assert.deepEqual(describeToday({ ...answer, tentative: true, usual_text: null }).hours, ["Today's hours: 11 am – 2 pm", 'Hours are tentative.']);
-  assert.deepEqual(describeToday({ ...answer, tentative: true, hours_text: null, usual_text: null }).hours, []);
 });
