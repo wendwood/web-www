@@ -48,14 +48,13 @@ export function poolDay(now: Date): string {
 export function describeToday(data: any, day?: string): Today | null {
   try {
     if (day !== undefined && data.date !== day) return null;
-    if (data.version !== 1 || !colors.includes(data.color) || typeof data.tentative !== 'boolean') return null;
+    if (data.version !== 1 || !colors.includes(data.color)) return null;
 
     const hoursText = optional(data.hours_text);
     const usualText = optional(data.usual_text);
     const hours: string[] = [];
     if (hoursText) hours.push(`Today's hours: ${hoursText}`);
     if (usualText) hours.push(`Usual hours: ${usualText}`);
-    if (hoursText && data.tentative) hours.push('Hours are tentative.');
 
     const w = data.weather;
     return {
