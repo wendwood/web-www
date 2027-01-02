@@ -20,7 +20,7 @@ const src = new URL('/today.json', pool.calendarEmbed).href;
 </section>
 
 <script>
-  import { describeToday, type Today } from '../lib/today';
+  import { describeToday, poolDay, type Today } from '../lib/today';
 
   const box = document.querySelector<HTMLElement>('.today')!;
   const part = (name: string) => box.querySelector<HTMLElement>(`.today-${name}`)!;
@@ -51,16 +51,19 @@ const src = new URL('/today.json', pool.calendarEmbed).href;
     fill('credit', today.weather.credit);
   }
 
+  // Only the newest request may draw: an older answer can arrive after a newer one.
+  let latest = 0;
   async function load() {
+    const mine = ++latest;
     let today: Today | null = null;
     try {
       // No custom headers, so the cross-origin GET needs no preflight.
       const response = await fetch(box.dataset.src!, { credentials: 'omit', signal: AbortSignal.timeout(10_000) });
-      if (response.status === 200) today = describeToday(await response.json());
+      if (response.status === 200) today = describeToday(await response.json(), poolDay(new Date()));
     } catch {
       // Unreachable or not JSON: same as no answer.
     }
-    render(today);
+    if (mine === latest) render(today);
   }
 
   const refresh = () => { if (!document.hidden) load(); };

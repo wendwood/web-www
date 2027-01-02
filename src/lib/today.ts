@@ -38,9 +38,16 @@ function conditions(w: any, rain: string): string {
   return parts.join(', ');
 }
 
-// null means "show nothing": the hours sign below is the fallback.
-export function describeToday(data: any): Today | null {
+// The pool's date now, as the member site writes it.
+export function poolDay(now: Date): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(now);
+}
+
+// null means "show nothing": the hours sign below is the fallback. An answer for another day than `day`
+// is a stale copy, so it shows nothing too.
+export function describeToday(data: any, day?: string): Today | null {
   try {
+    if (day !== undefined && data.date !== day) return null;
     if (data.version !== 1 || !colors.includes(data.color) || typeof data.tentative !== 'boolean') return null;
 
     const hoursText = optional(data.hours_text);
@@ -48,7 +55,7 @@ export function describeToday(data: any): Today | null {
     const hours: string[] = [];
     if (hoursText) hours.push(`Today's hours: ${hoursText}`);
     if (usualText) hours.push(`Usual hours: ${usualText}`);
-    if (data.tentative) hours.push('Hours are tentative.');
+    if (hoursText && data.tentative) hours.push('Hours are tentative.');
 
     const w = data.weather;
     return {
