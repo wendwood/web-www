@@ -1,6 +1,14 @@
 // The one place for facts that appear on more than one page.
 // Contacts here are role addresses only, never a volunteer's personal email or phone.
 
+// Opening and closing time, 24-hour HH:MM; null means closed.
+export type Times = { readonly open: string; readonly close: string } | null;
+export type Weekday = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
+// first and last are YYYY-MM-DD, both inclusive.
+export type Period = { readonly label: string; readonly first: string; readonly last: string; readonly days: Readonly<Record<Weekday, Times>> };
+// A single date that differs from its period.
+export type Exception = { readonly date: string; readonly hours: Times; readonly note: string };
+
 export const pool = {
   name: 'Wendwood Pool',
   association: 'Wendwood Association',
@@ -37,27 +45,41 @@ export const pool = {
   hoursStatus: 'tentative',
 
   // From the membership page (edited most recently); the old rules page listed different hours.
-  hours: [
+  // The sign and /hours.json are both built from these; periods and exceptions stay in date order.
+  periods: [
     {
       label: 'Early season',
-      dates: 'May 29 – June 8',
-      times: [
-        { days: 'Sat & Sun', time: 'Noon – 6pm' },
-        { days: 'Memorial Day', time: 'Noon – 6pm' },
-        { days: 'Other weekdays', time: 'Closed' },
-      ],
+      first: '2027-05-29',
+      last: '2027-06-08',
+      days: {
+        mon: null,
+        tue: null,
+        wed: null,
+        thu: null,
+        fri: null,
+        sat: { open: '12:00', close: '18:00' },
+        sun: { open: '12:00', close: '18:00' },
+      },
     },
     {
       label: 'Full season',
-      dates: 'Beginning June 9',
-      times: [
-        { days: 'Mon', time: '11am – 4pm' },
-        { days: 'Tue – Fri', time: '11am – 8pm' },
-        { days: 'Sat', time: 'Noon – 8pm' },
-        { days: 'Sun', time: 'Noon – 6pm' },
-      ],
+      first: '2027-06-09',
+      // Labor Day is assumed: August hours and the closing day are not set yet.
+      last: '2027-09-06',
+      days: {
+        mon: { open: '11:00', close: '16:00' },
+        tue: { open: '11:00', close: '20:00' },
+        wed: { open: '11:00', close: '20:00' },
+        thu: { open: '11:00', close: '20:00' },
+        fri: { open: '11:00', close: '20:00' },
+        sat: { open: '12:00', close: '20:00' },
+        sun: { open: '12:00', close: '18:00' },
+      },
     },
-  ],
+  ] satisfies readonly Period[],
+  exceptions: [
+    { date: '2027-05-31', hours: { open: '12:00', close: '18:00' }, note: 'Memorial Day' },
+  ] satisfies readonly Exception[],
 
   parties: {
     pricePerHour: 100,

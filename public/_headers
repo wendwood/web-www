@@ -6,3 +6,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000
+
+# Read by another system; a short cache so a change in hours shows up quickly.
+/hours.json
+  Cache-Control: public, max-age=300
