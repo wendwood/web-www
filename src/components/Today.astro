@@ -1,0 +1,70 @@
+---
+// "Today at the pool" on the home page. Stays hidden unless the member site answers.
+import { pool } from '../data/pool';
+
+const src = new URL('/today.json', pool.calendarEmbed).href;
+---
+<section class="today" aria-labelledby="today-title" data-src={src} hidden>
+  <h2 id="today-title">Today at the pool</h2>
+  <p class="today-headline"></p>
+  <p class="today-detail"></p>
+  <div class="today-hours"></div>
+  <ul class="today-changes"></ul>
+  <div class="today-weather">
+    <div class="today-warnings"></div>
+    <p class="today-now"></p>
+    <ul class="today-next"></ul>
+    <p class="today-credit small"></p>
+  </div>
+  <p class="today-more"><a href="/calendar/">See the full calendar</a></p>
+</section>
+
+<script>
+  import { describeToday, type Today } from '../lib/today';
+
+  const box = document.querySelector<HTMLElement>('.today')!;
+  const part = (name: string) => box.querySelector<HTMLElement>(`.today-${name}`)!;
+
+  // textContent only: these strings come from another system.
+  function fill(name: string, value: string | null) {
+    part(name).textContent = value;
+    part(name).hidden = !value;
+  }
+  function fillEach(name: string, tag: 'p' | 'li', values: string[]) {
+    part(name).replaceChildren(...values.map((value) => Object.assign(document.createElement(tag), { textContent: value })));
+    part(name).hidden = !values.length;
+  }
+
+  function render(today: Today | null) {
+    box.hidden = !today;
+    if (!today) return;
+    box.dataset.color = today.color;
+    fill('headline', today.headline);
+    fill('detail', today.detail);
+    fillEach('hours', 'p', today.hours);
+    fillEach('changes', 'li', today.changes);
+    part('weather').hidden = !today.weather;
+    if (!today.weather) return;
+    fillEach('warnings', 'p', today.weather.warnings);
+    fill('now', today.weather.now);
+    fillEach('next', 'li', today.weather.next);
+    fill('credit', today.weather.credit);
+  }
+
+  async function load() {
+    let today: Today | null = null;
+    try {
+      // No custom headers, so the cross-origin GET needs no preflight.
+      const response = await fetch(box.dataset.src!, { credentials: 'omit', signal: AbortSignal.timeout(10_000) });
+      if (response.status === 200) today = describeToday(await response.json());
+    } catch {
+      // Unreachable or not JSON: same as no answer.
+    }
+    render(today);
+  }
+
+  const refresh = () => { if (!document.hidden) load(); };
+  load();
+  setInterval(refresh, 5 * 60_000);
+  document.addEventListener('visibilitychange', refresh);
+</script>

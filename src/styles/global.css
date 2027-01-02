@@ -10,6 +10,8 @@
   --pink: #ff4d8d;       /* small accents only; too light for text */
   --purple: #6a2c9e;     /* Wendwood Association */
   --white: #fff;
+  --grey: #d5dfe5;       /* closed today */
+  --red: #b3261e;        /* closure and weather warnings */
   --muted: #4d6b7d;
 
   --display: 'Shrikhand', 'Cooper Black', Georgia, serif;
@@ -105,6 +107,25 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
 .association > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
 .association-box { position: relative; max-width: 480px; background: var(--purple); color: var(--white); border-radius: var(--r-box); padding: 32px; }
 .association-box h2 { color: var(--white); }
+
+/* ---------- Today at the pool ---------- */
+.today { background: var(--white); border: 2px solid var(--ink); border-radius: var(--r-box); padding: 28px 32px; margin-top: 56px; overflow-wrap: break-word; }
+/* Only when shown, so the page is unchanged without it. */
+.today:not([hidden]) ~ .home-hours { margin-top: 16px; }
+.today h2 { font-size: 1.5rem; }
+.today-headline { font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 800; line-height: 1.2; padding: 14px 20px; margin-bottom: 16px; border-radius: var(--r-small); }
+.today[data-color='green'] .today-headline { background: var(--green); }
+.today[data-color='amber'] .today-headline { background: var(--sun); }
+.today[data-color='grey'] .today-headline { background: var(--grey); }
+.today[data-color='red'] .today-headline { background: var(--red); color: var(--white); }
+.today-hours { margin-bottom: 1em; }
+.today-hours p { margin: 0; }
+.today-weather { border-top: 2px dotted var(--pool-light); padding-top: 16px; }
+.today-warnings p { font-weight: 800; border-left: 6px solid var(--red); padding: 4px 0 4px 16px; }
+.today-now { font-weight: 700; margin-bottom: .25em; }
+.today-next { list-style: none; padding: 0; margin-bottom: .5em; font-size: .9375rem; }
+.today-credit { margin-bottom: 1em; }
+.today-more { margin: 0; font-weight: 700; }
 
 /* ---------- Hours sign ---------- */
 .hours-sign { background: var(--pool); color: var(--white); border-radius: var(--r-box); padding: 28px 32px; border: 2px solid var(--ink); }
@@ -225,7 +246,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
   .page-head img { order: -1; box-shadow: 8px 8px 0 var(--pool-light); }
   .split { margin: 48px 0; }
   .trio { grid-template-columns: 1fr; }
-  .hours-sign, .prices, .support-box, .visit-note { padding: 24px 20px; }
+  .hours-sign, .prices, .support-box, .visit-note, .today { padding: 24px 20px; }
   .association { padding: 160px 0 24px; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .gallery img:last-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; }

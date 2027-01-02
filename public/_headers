@@ -1,7 +1,8 @@
 # Static site with no forms or login. Lock the page down to the few third parties it uses:
-# Umami analytics, Google Fonts, and the pool's own calendar page on the member platform (framed on /calendar/).
+# Umami analytics, Google Fonts, and the pool's own member platform: its calendar page (framed on /calendar/)
+# and today's pool status (fetched by the home page).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://citadel.dadalorian.com; connect-src 'self' https://citadel.dadalorian.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://members.wendwoodpool.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://citadel.dadalorian.com; connect-src 'self' https://citadel.dadalorian.com https://members.wendwoodpool.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://members.wendwoodpool.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
