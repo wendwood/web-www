@@ -18,6 +18,7 @@ You can use this website without an account and without giving us any personal i
 - **Google Fonts** provides the fonts.
 - **Cloudflare** hosts the site and processes requests to deliver pages.
 - **The calendar** on the Calendar page is loaded from the member site. It needs no account and sets no cookie.
+- **Today at the pool** on the home page asks the member site for today's pool status and sends no personal data.
 
 Like any service your browser connects to, these receive your IP address.
 
