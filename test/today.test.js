@@ -1,7 +1,7 @@
 // The home page box must show what the member site says, or nothing at all.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clockTime, describeToday } from '../src/lib/today.ts';
+import { clockTime, describeToday, poolDay } from '../src/lib/today.ts';
 
 const answer = {
   version: 1,
@@ -101,4 +101,19 @@ test('malformed answers are rejected without throwing', () => {
     { ...answer, weather: { ...answer.weather, now: { ...answer.weather.now, temperature_f: '84' } } },
   ];
   for (const data of bad) assert.equal(describeToday(data), null, JSON.stringify(data));
+});
+
+test('an answer for another day shows nothing', () => {
+  assert.equal(describeToday(answer, '2027-06-13'), null);
+  assert.notEqual(describeToday(answer, '2027-06-12'), null);
+});
+
+test("the pool's day is read on the pool's clock", () => {
+  assert.equal(poolDay(new Date('2027-06-13T03:30:00Z')), '2027-06-12');
+  assert.equal(poolDay(new Date('2027-01-01T05:00:00Z')), '2027-01-01');
+});
+
+test('tentative is said only beside hours', () => {
+  assert.deepEqual(describeToday({ ...answer, tentative: true, usual_text: null }).hours, ["Today's hours: 11 am – 2 pm", 'Hours are tentative.']);
+  assert.deepEqual(describeToday({ ...answer, tentative: true, hours_text: null, usual_text: null }).hours, []);
 });
