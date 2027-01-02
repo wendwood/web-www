@@ -23,6 +23,9 @@ function dateWords(date: string): string {
 
 export const dateRange = (first: string, last: string): string => `${dateWords(first)} – ${dateWords(last)}`;
 
+export const signDates = ({ first, last, lastNotSet }: Period): string =>
+  lastNotSet ? `Starting ${dateWords(first)}` : dateRange(first, last);
+
 const timeWords = (times: Times): string => (times ? `${clock(times.open)} – ${clock(times.close)}` : 'Closed');
 
 const isWeekday = (date: string): boolean => ![0, 6].includes(new Date(`${date}T00:00:00Z`).getUTCDay());

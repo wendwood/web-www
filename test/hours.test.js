@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pool } from '../src/data/pool.ts';
-import { clock, dateRange, hoursJson, signRows } from '../src/lib/hours.ts';
+import { clock, dateRange, hoursJson, signDates, signRows } from '../src/lib/hours.ts';
 
 const dayKeys = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
@@ -52,6 +52,9 @@ test('times and date ranges read as on the sign', () => {
     ['12am', '9:30am', '11am', 'Noon', '12:30pm', '6pm'],
   );
   assert.equal(dateRange('2027-05-29', '2027-06-08'), 'May 29 – June 8');
+  assert.equal(signDates({ first: '2027-05-29', last: '2027-06-08' }), 'May 29 – June 8');
+  // A closing day that isn't approved is not advertised.
+  assert.equal(signDates({ first: '2027-06-09', last: '2027-09-06', lastNotSet: true }), 'Starting June 9');
 });
 
 test('rows group consecutive days, with exceptions before closed days', () => {

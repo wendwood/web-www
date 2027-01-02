@@ -4,8 +4,9 @@
 // Opening and closing time, 24-hour HH:MM; null means closed.
 export type Times = { readonly open: string; readonly close: string } | null;
 export type Weekday = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
-// first and last are YYYY-MM-DD, both inclusive.
-export type Period = { readonly label: string; readonly first: string; readonly last: string; readonly days: Readonly<Record<Weekday, Times>> };
+// first and last are YYYY-MM-DD, both inclusive. lastNotSet: the closing day isn't approved, so the sign
+// gives only the first day; hours.json still needs a last day.
+export type Period = { readonly label: string; readonly first: string; readonly last: string; readonly lastNotSet?: true; readonly days: Readonly<Record<Weekday, Times>> };
 // A single date that differs from its period.
 export type Exception = { readonly date: string; readonly hours: Times; readonly note: string };
 
@@ -68,6 +69,7 @@ export const pool = {
       first: '2027-06-09',
       // Labor Day is assumed: August hours and the closing day are not set yet.
       last: '2027-09-06',
+      lastNotSet: true,
       days: {
         mon: { open: '11:00', close: '16:00' },
         tue: { open: '11:00', close: '20:00' },
